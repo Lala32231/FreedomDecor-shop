@@ -55,12 +55,12 @@
 html.theme-dream {
   --head-1: #1E293B;
   --head-2: #475368;
-  --on-head: #CFAF83;
+  --on-head: #cebfab;
   --foot: #1E293B;
-  --on-foot: #CFAF83;
+  --on-foot: #cebfab;
   --accent: #9D886B;
   --on-accent: #1E293B;
-  --btn-bg: #CFAF83;
+  --btn-bg: #cebfab;
   --btn-fg: #1E293B;
 
   --paper: #F3ECE0;      /* світла версія #CFAF83 */
@@ -113,7 +113,7 @@ html.theme-jewelry {
     --paper: #1E293B;
     --card: #2A3548;
     --ink: #E9DCC3;
-    --muted: #CFAF83;
+    --muted: #cebfab;
     --line: #475368;
   }
   html.theme-sun {
@@ -190,9 +190,19 @@ nav {
 }
 
 .brand {
-  font-family: 'Cormorant', serif;
-  font-size: 1.7rem;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.brand img {
+  height: 79px;   
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+html.theme-sun .brand img,
+html.theme-jewelry .brand img {
+  filter: brightness(0);   
 }
 
 .links {
@@ -406,7 +416,7 @@ section {
 /* Кольорові теми категорій */
 .dream {                            /* ніч */
   background: linear-gradient(160deg, #475368, #1E293B);
-  color: #CFAF83;
+  color: #cebfab;
 }
 .sun-c {                            /* день */
   background: linear-gradient(160deg, #FCC963, #E28E4B);
@@ -479,7 +489,7 @@ section {
   object-fit: cover;
 }
 
-.pic.dream   { background: linear-gradient(180deg, #475368, #1E293B); color: #CFAF83; }
+.pic.dream   { background: linear-gradient(180deg, #475368, #1E293B); color: #cebfab; }
 .pic.sun     { background: linear-gradient(180deg, #FCF2C5, #FCC963); color: #752A0B; }
 .pic.jewelry { background: linear-gradient(180deg, #f1ece3, #cfc4b2); color: #6b5530; }
 
@@ -576,7 +586,7 @@ section {
 /* ---------- 10. Підвал ---------- */
 footer {
   padding: 56px 22px 36px;
-  background: var(--foot);
+  background: #303c51;
   color: var(--on-foot);
   text-align: center;
 }
@@ -633,5 +643,125 @@ footer small {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+
+
+/* ---------- 12. Кошик (додано в кінець style.css) ---------- */
+
+/* кнопка «У кошик» у картці тепер усередині форми */
+.add-form {
+  margin-top: auto;
+}
+.add-form .btn {
+  width: 100%;
+}
+
+/* додаткові кнопки */
+.btn.dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn.dark:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn.outline {
+  border-color: var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+.btn.outline:hover {
+  border-color: var(--accent);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* рядок товару в кошику */
+.cart-row {
+  display: grid;
+  grid-template-columns: 72px 1fr auto auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cart-row form {
+  margin: 0;
+}
+.cart-row .pic {
+  padding: 6px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.cart-row .pic.photo {
+  padding: 0;
+}
+.cart-name h3 {
+  font-size: 1.3rem;
+}
+.cart-name small {
+  display: block;
+  color: var(--muted);
+}
+
+/* кнопки − і + */
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.qty button {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.qty button:hover {
+  border-color: var(--accent);
+}
+
+.sum {
+  min-width: 90px;
+  font-weight: 700;
+  text-align: right;
+}
+.cart-remove {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cart-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .cart-row {
+    grid-template-columns: 72px 1fr;
+  }
+  .cart-row .qty,
+  .cart-row .sum,
+  .cart-row > form {
+    grid-column: 2;
+  }
+  .sum {
+    text-align: left;
   }
 }

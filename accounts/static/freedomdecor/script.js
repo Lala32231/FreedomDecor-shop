@@ -1,13 +1,23 @@
-/* Лічильник кошика (поки що лише демонстрація, справжній кошик буде в Django) */
-let cartCount = 0;
+/* Додавання в кошик без перезавантаження сторінки */
+document.addEventListener('submit', async event => {
+  const form = event.target.closest('.add-form');
+  if (!form) return;
 
-document.addEventListener('click', event => {
-  const button = event.target.closest('[data-add]');
-  if (!button) return;
+  event.preventDefault();
+  const button = form.querySelector('button');
 
-  cartCount++;
-  document.getElementById('cart').textContent = `Кошик (${cartCount})`;
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
+    });
+    const data = await response.json();
 
-  button.textContent = 'Додано';
-  setTimeout(() => { button.textContent = 'У кошик'; }, 1200);
+    document.getElementById('cart-count').textContent = data.count;
+    button.textContent = 'Додано';
+    setTimeout(() => { button.textContent = 'У кошик'; }, 1200);
+  } catch (error) {
+    form.submit();   // якщо щось пішло не так, відправляємо форму звичайним способом
+  }
 });

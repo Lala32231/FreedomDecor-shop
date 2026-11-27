@@ -10,6 +10,11 @@
     <h3>{{ product.name }}</h3>
     <small>{{ product.short_description }}</small>
     <div class="price">{{ product.price }} грн</div>
-    <button class="btn" data-add>У кошик</button>
+
+    <form class="add-form" method="post" action="{% url 'add_to_cart' product.id %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button class="btn">У кошик</button>
+    </form>
   </div>
 </article>

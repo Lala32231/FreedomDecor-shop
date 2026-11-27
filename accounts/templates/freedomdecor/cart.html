@@ -1,0 +1,76 @@
+{% extends 'freedomdecor/base.html' %}
+
+{% block title %}Кошик — FreedomDecor{% endblock %}
+
+{% block content %}
+<section class="band blue">
+  <div class="wrap">
+    <div class="crumbs"><a href="{% url 'home' %}">Головна</a> / Кошик</div>
+    <h1>Кошик</h1>
+    <p>Перевірте замовлення перед оформленням.</p>
+    <svg viewBox="0 0 300 480" aria-hidden="true"><use href="#dream"/></svg>
+  </div>
+</section>
+
+<section style="padding-top:34px">
+  <div class="wrap">
+    {% if items %}
+
+      {% for item in items %}
+        <div class="cart-row">
+
+          <div class="pic {{ item.product.category }}{% if item.product.image %} photo{% endif %}">
+            {% if item.product.image %}
+              <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+            {% else %}
+              <svg viewBox="0 0 300 480"><use href="#{{ item.product.symbol }}"/></svg>
+            {% endif %}
+          </div>
+
+          <div class="cart-name">
+            <h3>{{ item.product.name }}</h3>
+            <small>{{ item.product.short_description }}</small>
+            <div>{{ item.product.price }} грн</div>
+          </div>
+
+          <div class="qty">
+            <form method="post" action="{% url 'update_cart' item.product.id %}">
+              {% csrf_token %}
+              <input type="hidden" name="quantity" value="{{ item.quantity|add:'-1' }}">
+              <button aria-label="Менше">−</button>
+            </form>
+            <span>{{ item.quantity }}</span>
+            <form method="post" action="{% url 'update_cart' item.product.id %}">
+              {% csrf_token %}
+              <input type="hidden" name="quantity" value="{{ item.quantity|add:'1' }}">
+              <button aria-label="Більше">+</button>
+            </form>
+          </div>
+
+          <div class="sum">{{ item.subtotal }} грн</div>
+
+          <form method="post" action="{% url 'remove_from_cart' item.product.id %}">
+            {% csrf_token %}
+            <button class="cart-remove">Видалити</button>
+          </form>
+
+        </div>
+      {% endfor %}
+
+      <div class="cart-total">
+        <span>Разом: {{ total }} грн</span>
+        <div class="btns">
+          <a class="btn outline" href="{% url 'catalog' %}">Продовжити покупки</a>
+          {# Сюди потім додамо посилання на оформлення замовлення #}
+          <button class="btn dark" disabled>Оформити замовлення</button>
+        </div>
+      </div>
+
+    {% else %}
+      <h2 class="t">Кошик порожній</h2>
+      <p class="sub">Додайте щось із каталогу, і воно з’явиться тут.</p>
+      <a class="btn dark" href="{% url 'catalog' %}">До каталогу</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
