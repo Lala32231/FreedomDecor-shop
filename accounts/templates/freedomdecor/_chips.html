@@ -1,0 +1,9 @@
+{# Ряд кнопок-фільтрів. Передайте links (і за бажанням label) #}
+{% if links %}
+  <div class="chips">
+    {% if label %}<span class="chips-label">{{ label }}</span>{% endif %}
+    {% for link in links %}
+      <a class="chip{% if link.active %} on{% endif %}" href="{{ link.url }}">{{ link.label }}</a>
+    {% endfor %}
+  </div>
+{% endif %}

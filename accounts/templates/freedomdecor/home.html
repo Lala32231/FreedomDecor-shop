@@ -7,10 +7,10 @@
     <div>
       <h1>Ручна робота, що береже твій сон</h1>
       <p>Ловці снів, ловці сонця та прикраси з ниток, пір’я й бісеру.
-         Кожна річ плететься вручну, діаава.</p>
+         Кожна річ плететься вручну, двох однакових не буває.</p>
       <div class="btns">
         <a class="btn sun" href="{% url 'catalog' %}">Дивитися каталог</a>
-        <a class="btn ghost" href="https://www.instagram.com/freedom.decor/">Написати в Instagram</a>
+        <a class="btn ghost" href="#contacts">Написати в Instagram</a>
       </div>
     </div>
     <svg class="hero-art" viewBox="0 0 300 480" role="img" aria-label="Ловець снів"><use href="#dream"/></svg>
@@ -24,41 +24,38 @@
 {% block content %}
 <section>
   <div class="wrap">
-    <h2 class="t">Три колекції</h2>
-    <p class="sub">Ніч, день і світанок, що пасує до будь-якого настрою.</p>
+    <h2 class="t">Колекції</h2>
+    <p class="sub">Оберіть категорію, а всередині знайдете підкатегорії, розміри та мотиви.</p>
     <div class="cats">
-      <a class="cat dream" href="{% url 'dream' %}">
-        <svg viewBox="0 0 300 480" aria-hidden="true"><use href="#dream"/></svg>
-        <h3>Ловці снів</h3><p>Щоб снилося добре</p>
-      </a>
-      <a class="cat sun-c" href="{% url 'sun' %}">
-        <svg viewBox="0 0 300 480" aria-hidden="true"><use href="#sun"/></svg>
-        <h3>Ловці сонця</h3><p>Щоб у кімнаті було тепло</p>
-      </a>
-      <a class="cat jewelry" href="{% url 'jewelry' %}">
-        <svg viewBox="0 0 300 480" aria-hidden="true"><use href="#jewel"/></svg>
-        <h3>Прикраси</h3><p>Маленькі речі з характером</p>
-      </a>
+      {% for c in nav_categories %}
+        <a class="cat {{ c.band_class }}" href="{% url 'catalog' %}?cat={{ c.slug }}">
+          <svg viewBox="0 0 300 480" aria-hidden="true"><use href="#{{ c.symbol }}"/></svg>
+          <h3>{{ c.name }}</h3>
+          <p>{{ c.text }}</p>
+        </a>
+      {% endfor %}
     </div>
   </div>
 </section>
 
+{% if motifs %}
 <section style="padding-top:0">
   <div class="wrap">
     <div class="tree">
       <svg viewBox="0 0 300 300" aria-hidden="true"><use href="#tree" y="-10"/></svg>
       <div>
-        <h2 class="t" style="font-size:2.2rem">Дерево життя</h2>
-        <p>Символ, що поєднує небо й землю. Є в кожній колекції, обирайте свою.</p>
+        <h2 class="t" style="font-size:2.2rem">Мотиви</h2>
+        <p>Ці мотиви є майже в кожній категорії. Оберіть свій.</p>
         <div class="chips" style="margin:0">
-          <a class="chip" href="{% url 'dream_tree' %}">Ловці снів</a>
-          <a class="chip" href="{% url 'sun_tree' %}">Ловці сонця</a>
-          <a class="chip" href="{% url 'jewelry_tree' %}">Прикраси</a>
+          {% for tag in motifs %}
+            <a class="chip" href="{% url 'catalog' %}?tag={{ tag.slug }}">{{ tag.name }}</a>
+          {% endfor %}
         </div>
       </div>
     </div>
   </div>
 </section>
+{% endif %}
 
 <section style="padding-top:8px">
   <div class="wrap">

@@ -19,7 +19,7 @@
       {% for item in items %}
         <div class="cart-row">
 
-          <div class="pic {{ item.product.category }}{% if item.product.image %} photo{% endif %}">
+          <div class="pic {{ item.product.pic_class }}{% if item.product.image %} photo{% endif %}">
             {% if item.product.image %}
               <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
             {% else %}

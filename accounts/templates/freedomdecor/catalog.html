@@ -1,28 +1,34 @@
 {% extends 'freedomdecor/base.html' %}
 
-{% block title %}Каталог — FreedomDecor{% endblock %}
+{% block theme %}{{ root.theme }}{% endblock %}
+{% block title %}{% if category %}{{ category.name }}{% else %}Каталог{% endif %} — FreedomDecor{% endblock %}
 
 {% block content %}
-<section class="band blue">
+<section class="band {% if root %}{{ root.band_class }}{% else %}blue{% endif %}">
   <div class="wrap">
     <div class="crumbs">
       <a href="{% url 'home' %}">Головна</a> /
-      {% if only_tree %}<a href="{% url 'catalog' %}">Каталог</a> / Дерево життя{% else %}Каталог{% endif %}
+      {% if category %}
+        <a href="{% url 'catalog' %}">Каталог</a> /
+        {% if category.parent %}<a href="{% url 'catalog' %}?cat={{ root.slug }}">{{ root.name }}</a> / {% endif %}
+        {{ category.name }}
+      {% else %}
+        Каталог
+      {% endif %}
     </div>
-    <h1>{% if only_tree %}Дерево життя{% else %}Каталог{% endif %}</h1>
-    <p>{% if only_tree %}Символ життя в кожній колекції.{% else %}Усі роботи в одному місці.{% endif %}</p>
-    <svg viewBox="0 0 300 480" aria-hidden="true"><use href="#tree"/></svg>
+    <h1>{% if category %}{{ category.name }}{% else %}Каталог{% endif %}</h1>
+    <p>{% if category %}{{ category.text|default:root.text }}{% else %}Усі роботи в одному місці.{% endif %}</p>
+    <svg viewBox="0 0 300 480" aria-hidden="true"><use href="#{% if root %}{{ root.symbol }}{% else %}tree{% endif %}"/></svg>
   </div>
 </section>
 
 <section style="padding-top:34px">
   <div class="wrap">
-    <div class="chips">
-      <a class="chip{% if not only_tree %} on{% endif %}" href="{% url 'catalog' %}">Усі</a>
-      <a class="chip" href="{% url 'dream' %}">Ловці снів</a>
-      <a class="chip" href="{% url 'sun' %}">Ловці сонця</a>
-      <a class="chip" href="{% url 'jewelry' %}">Прикраси</a>
-      <a class="chip{% if only_tree %} on{% endif %}" href="{% url 'catalog_tree' %}">Дерево життя</a>
+    <div class="filters">
+      {% include 'freedomdecor/_chips.html' with links=cat_links %}
+      {% include 'freedomdecor/_chips.html' with links=sub_links %}
+      {% include 'freedomdecor/_chips.html' with links=tag_links %}
+      {% include 'freedomdecor/_chips.html' with links=size_links label='Розмір' %}
     </div>
     {% include 'freedomdecor/_grid.html' %}
   </div>
